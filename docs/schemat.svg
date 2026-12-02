@@ -150,14 +150,17 @@
 <text x="1075.0" y="482" class="s">Modbus RTU slave</text>
 <text x="1075.0" y="498" class="s">adres 1 · 19200 8N2</text>
 <text x="1075.0" y="514" class="s">soft S003.96+</text>
-<rect x="980" y="388" width="8" height="118" fill="#cfd8dc" stroke="#5F5E5A"/>
-<text x="1000" y="380" class="pn" font-weight="700">COM3 ISO</text>
+<rect x="980" y="356" width="8" height="150" fill="#cfd8dc" stroke="#5F5E5A"/>
+<text x="982" y="343" class="pn" font-weight="700">COM3 ISO (kolejność jak na płycie)</text>
+<rect x="976" y="368" width="8" height="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="990" y="376" class="p" xml:space="preserve"> +5V</text>
 <rect x="976" y="406" width="8" height="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
 <text x="990" y="414" class="p" xml:space="preserve"> D+</text>
 <rect x="976" y="446" width="8" height="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
 <text x="990" y="454" class="p" xml:space="preserve"> D−</text>
 <rect x="976" y="486" width="8" height="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
-<text x="990" y="494" class="p" xml:space="preserve"> SGND</text>
+<text x="990" y="494" class="p" xml:space="preserve"> GND</text>
+<text x="1022" y="376" class="pn" fill="#C0392B">nie podłączać</text>
 <rect x="980" y="535" width="8" height="30" fill="#e0e0e0" stroke="#5F5E5A"/>
 <text x="1000" y="554" class="p" fill="#777">PANEL</text><text x="1000" y="566" class="pn">panel Basic – bez zmian</text>
 <path d="M864 410 L976 410" fill="none" stroke="#C2185B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
@@ -165,9 +168,9 @@
 <path d="M864 450 L976 450" fill="none" stroke="#3A86FF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="905" y="443" class="w" text-anchor="middle">B → D−</text>
 <path d="M864 490 L976 490" fill="none" stroke="#222222" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="915" y="483" class="w" text-anchor="middle">GND → SGND</text>
+<text x="915" y="483" class="w" text-anchor="middle">GND → GND</text>
 <ellipse cx="955" cy="430" rx="12" ry="32" fill="none" stroke="#777" stroke-dasharray="3 3"/>
-<text x="920" y="525" class="pn" text-anchor="middle">skrętka (1 para)</text><text x="920" y="538" class="pn" text-anchor="middle">+ żyła SGND</text>
+<text x="920" y="525" class="pn" text-anchor="middle">skrętka (1 para)</text><text x="920" y="538" class="pn" text-anchor="middle">+ żyła GND</text>
 <text x="1075" y="612" class="pn" text-anchor="middle">wewnątrz centrali</text>
 <text x="30" y="765" class="h" style="text-anchor:start">Kolory przewodów</text>
 <line x1="30" y1="788" x2="58" y2="788" stroke="#8B4513" stroke-width="3.5" stroke-linecap="round"/>
@@ -195,7 +198,8 @@
 <text x="560" y="765" class="h" style="text-anchor:start">Uwagi</text>
 <text x="560" y="790" class="n">• Brak komunikacji → zamień TXD/RXD, potem A/B (bezpieczne, nic nie uszkodzi).</text>
 <text x="560" y="809" class="n">• Terminator 120 Ω: przy krótkim kablu (kilka m) zwykle zbędny.</text>
-<text x="560" y="828" class="n">• Ekran kabla (jeśli jest) łącz tylko z jednej strony, z SGND.</text>
-<text x="560" y="847" class="n">• Przy flashowaniu przez USB odłącz 5 V z przetwornicy albo używaj OTA.</text>
-<text x="560" y="866" class="n">• Prace w strefie 230 V – przy wyłączonym zasilaniu, wykonuje uprawniona osoba.</text>
+<text x="560" y="828" class="n">• Ekran kabla (jeśli jest) łącz tylko z jednej strony, z GND COM3 ISO.</text>
+<text x="560" y="847" class="n">• Pin +5V na COM3 ISO zostaw wolny – MAX3485 zasilaj z 3V3 ESP.</text>
+<text x="560" y="866" class="n">• Przy flashowaniu przez USB odłącz 5 V z przetwornicy albo używaj OTA.</text>
+<text x="560" y="885" class="n">• Prace w strefie 230 V – przy wyłączonym zasilaniu, wykonuje uprawniona osoba.</text>
 </svg>

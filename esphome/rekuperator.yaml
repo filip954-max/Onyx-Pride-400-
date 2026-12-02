@@ -1,6 +1,6 @@
 # ESPHome – Frapol OnyX Pride 400 (sterownik Frapol SMART = Plum ecoVENT)
 # Połączenie: ESP32-S3 + moduł MAX3485 TTL↔RS485 (automatyczny kierunek, 3,3 V) – schemat: docs/schemat.svg
-#   moduł A/D+  -> COM3 ISO "D+"   |   moduł B/D-  -> COM3 ISO "D-"   |   GND -> SGND
+#   moduł A/D+  -> COM3 ISO "D+"   |   moduł B/D-  -> COM3 ISO "D-"   |   GND -> COM3 ISO "GND"  (pin "+5V" zostaw wolny)
 # W sterowniku: Menu instalatora -> Ustawienia Modbus:
 #   Aktywowanie Modbus = Tak, Edycja parametrów = Tak, Sterowanie rekuperatorem = Tak
 #   Adres = 1, 19200 bps, 2 bity stopu, parzystość: brak (8N2 – musi się zgadzać z poniższym uart)

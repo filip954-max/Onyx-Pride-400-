@@ -17,10 +17,13 @@ Sterowanie trybami i odczyt parametrów rekuperatora Frapol OnyX Pride 400
 | ESP 3V3 / GND | MAX3485 VCC / GND |
 | ESP GPIO17 | MAX3485 TXD |
 | ESP GPIO18 | MAX3485 RXD |
-| MAX3485 A / B / GND | COM3 ISO D+ / D− / SGND |
+| MAX3485 A / B / GND | COM3 ISO D+ / D− / GND (pin +5V zostaje wolny) |
 | ESP 3V3 / GPIO4 / GND | DS18B20 VDD / DQ / GND (4,7 kΩ DQ↔VDD) |
 
 ![Schemat połączeń](docs/schemat.svg)
+
+Złącze COM3 ISO na płycie ma 4 piny, w kolejności z nadruku: **GND, D−, D+, +5V**. Pin +5V to izolowane zasilanie portu – nie podłączaj go.
+Wcześniej do COM3 ISO był podłączony moduł „CORE v1.0” (niebieski, na szynie DIN). Trzeba go odłączyć, bo dwa urządzenia nadrzędne na jednej magistrali sobie przeszkadzają. Rekuperator działa bez niego normalnie.
 
 Panel Basic zostaje na zacisku PANEL bez zmian. Brak komunikacji → zamień TXD/RXD, potem A/B.
 
