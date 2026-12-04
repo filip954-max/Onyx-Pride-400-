@@ -56,7 +56,7 @@ modbus_controller:
   - id: onyx
     modbus_id: mb
     address: 1
-    update_interval: 30s   # sterownik odpowiada wolno (~0,6 s na zapytanie)
+    update_interval: 15s   # ~16 zapytań x ~0,6 s ≈ 10 s na pełny odczyt – krócej się nie da
 
 # ---------------- STEROWANIE ----------------
 # Rejestr 51 = tryb pracy (sprawdzone na panelu: Tryb 1 = 3 ... Tryb 4 = 6).
@@ -67,6 +67,7 @@ select:
     name: "Tryb pracy"
     address: 51
     value_type: U_WORD
+    optimistic: true   # stan w HA zmienia się od razu po zapisie, bez czekania na odczyt
     optionsmap:
       "Tryb 1 (25%)": 3
       "Tryb 2 (50%)": 4
@@ -80,6 +81,7 @@ select:
     name: "Odzysk ciepła"
     address: 68
     value_type: U_WORD
+    optimistic: true
     icon: mdi:heat-wave
     optionsmap:
       "Pełen odzysk": 0
@@ -236,7 +238,7 @@ sensor:
     name: "Sprawność odzysku"
     unit_of_measurement: "%"
     accuracy_decimals: 0
-    update_interval: 60s
+    update_interval: 15s
     lambda: |-
       float sup = id(onyx_t_sup).state, exh = id(onyx_t_exh).state, ext = id(onyx_t_ext).state;
       if (isnan(sup) || isnan(exh) || isnan(ext) || fabs(exh - ext) < 3.0) return NAN;
