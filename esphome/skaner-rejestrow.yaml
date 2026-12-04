@@ -30,6 +30,8 @@ logger:
   level: INFO
 
 api:
+  encryption:
+    key: !secret api_key   # ten sam klucz w obu plikach (to samo urządzenie)
 ota:
   - platform: esphome
 wifi:
