@@ -63,6 +63,7 @@ modbus_controller:
 
 interval:
   - interval: 225s     # pełny cykl 3 × 75 s
+    startup_delay: 30s   # czas na podłączenie logów po restarcie – nic nie umknie
     then:
       - component.update: onyx_a
       - delay: 75s
