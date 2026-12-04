@@ -72,6 +72,20 @@ select:
       "Tryb 3 (75%)": 5
       "Tryb 4 (100%)": 6
 
+  # Rejestr 68 = „Odzysk ciepła → Sterowanie wymiennikiem” (sprawdzone na panelu 04.12.2026,
+  # wartość 25 dla „Auto bez FreeCooling” potwierdzona dwukrotnie).
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Odzysk ciepła"
+    address: 68
+    value_type: U_WORD
+    icon: mdi:heat-wave
+    optionsmap:
+      "Pełen odzysk": 0
+      "Auto Free-Cooling": 1
+      "Brak odzysku": 2
+      "Auto bez FreeCooling": 25
+
 # Rejestr 47 = tryb czasowy PARTY (0/1) – potwierdzone odczytem (party: wentylatory 90 %).
 # Zapis do testu: jeśli przełącznik nie włącza party na panelu, daj znać.
 switch:
@@ -210,14 +224,6 @@ sensor:
     icon: mdi:valve
     state_class: measurement
 
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    id: onyx_odzysk_raw
-    internal: true
-    address: 68             # ustawienie „Sterowanie wymiennikiem”
-    register_type: holding
-    value_type: U_WORD
-
   # Sprawność odzysku: (nawiew - zewn.) / (wywiew - zewn.)
   - platform: template
     name: "Sprawność odzysku"
@@ -266,25 +272,6 @@ binary_sensor:
     bitmask: 1
     device_class: problem
     icon: mdi:snowflake-alert
-
-# Ustawienie „Odzysk ciepła → Sterowanie wymiennikiem” (rejestr 68), na razie tylko odczyt.
-# Wartości z testu: 0 = Pełen odzysk, 1 = Auto Free-Cooling, 2 = Brak odzysku,
-# 25 = Auto bez FreeCooling (jeden odczyt – do potwierdzenia przed włączeniem zapisu).
-text_sensor:
-  - platform: template
-    name: "Odzysk ciepła – ustawienie"
-    icon: mdi:heat-wave
-    update_interval: 30s
-    lambda: |-
-      float v = id(onyx_odzysk_raw).state;
-      if (isnan(v)) return {};
-      switch ((int) v) {
-        case 0:  return {"Pełen odzysk"};
-        case 1:  return {"Auto Free-Cooling"};
-        case 2:  return {"Brak odzysku"};
-        case 25: return {"Auto bez FreeCooling"};
-        default: return {"Nieznane (" + to_string((int) v) + ")"};
-      }
 
 # DO USTALENIA: dni do wymiany filtra, progi free-coolingu
 # oraz pozostałe rejestry do sterowania.
