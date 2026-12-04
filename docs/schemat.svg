@@ -169,9 +169,8 @@
 <text x="905" y="403" class="w" text-anchor="middle">A → D+</text>
 <path d="M864 450 L976 450" fill="none" stroke="#777" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M864 450 L976 450" fill="none" stroke="#F7F7F7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M864 450 L976 450" fill="none" stroke="#1E6FD9" stroke-width="2.6" stroke-dasharray="6 6"/>
 <text x="905" y="443" class="w" text-anchor="middle">B → D−</text>
-<path d="M864 490 L976 490" fill="none" stroke="#F08A24" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M864 490 L976 490" fill="none" stroke="#8B4513" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="915" y="483" class="w" text-anchor="middle">GND → GND</text>
 <ellipse cx="955" cy="430" rx="12" ry="32" fill="none" stroke="#777" stroke-dasharray="3 3"/>
 <text x="920" y="525" class="pn" text-anchor="middle">skrętka (1 para)</text><text x="920" y="538" class="pn" text-anchor="middle">+ żyła GND</text>
@@ -202,10 +201,9 @@
 <text x="241" y="853" class="w">niebieski: A → D+</text>
 <line x1="390" y1="849" x2="414" y2="849" stroke="#777" stroke-width="5.5" stroke-linecap="round"/>
 <line x1="390" y1="849" x2="414" y2="849" stroke="#F7F7F7" stroke-width="3.5" stroke-linecap="round"/>
-<line x1="390" y1="849" x2="414" y2="849" stroke="#1E6FD9" stroke-width="3.5" stroke-dasharray="5 5"/>
-<text x="421" y="853" class="w">biało-nieb.: B → D−</text>
-<line x1="30" y1="870" x2="54" y2="870" stroke="#F08A24" stroke-width="3.5" stroke-linecap="round"/>
-<text x="61" y="874" class="w">pomarańcz.: GND RS485</text>
+<text x="421" y="853" class="w">biały: B → D−</text>
+<line x1="30" y1="870" x2="54" y2="870" stroke="#8B4513" stroke-width="3.5" stroke-linecap="round"/>
+<text x="61" y="874" class="w">brązowy: GND RS485</text>
 <line x1="210" y1="870" x2="234" y2="870" stroke="#D62828" stroke-width="3.5" stroke-linecap="round"/>
 <text x="241" y="874" class="w">czerw./żółty/czarny: DS18B20</text>
 <text x="575" y="765" class="h" style="text-anchor:start">Uwagi</text>

@@ -19,8 +19,8 @@ Sterowanie trybami i odczyt parametrów rekuperatora Frapol OnyX Pride 400
 | ESP GND | TTL485 GND | niebieski |
 | ESP GPIO17 (TX) | TTL485 **RXD** | zielony |
 | ESP GPIO18 (RX) | TTL485 **TXD** | żółty |
-| TTL485 D+/A / D−/B | COM3 ISO D+ / D− | skrętka: niebieski / biało-niebieski |
-| TTL485 GND | COM3 ISO GND (pin +5V zostaje wolny) | pomarańczowy |
+| TTL485 D+/A / D−/B | COM3 ISO D+ / D− | skrętka: niebieski / biały |
+| TTL485 GND | COM3 ISO GND (pin +5V zostaje wolny) | brązowy |
 | ESP 3V3 / GPIO4 / GND | DS18B20 VDD / DQ / GND (4,7 kΩ DQ↔VDD) | czerwony / żółty / czarny |
 
 Moduł TTL485-V2.0 opisuje piny od swojej strony: jego TXD to wyjście, więc idzie do RX w ESP, a RXD idzie do TX w ESP.
