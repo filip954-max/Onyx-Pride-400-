@@ -83,6 +83,26 @@ switch:
     bitmask: 1
     icon: mdi:party-popper
 
+# Tryby czasowe (flagi 0/1, potwierdzone odczytem 04.12.2026):
+#   41 = WYJŚCIE     – panel „Postój”, wentylatory 0 %
+#   43 = WIETRZENIE  – nawiew 0 %, wywiew 30 % (tryb „okno”)
+# Zapis do testu, jak przy Party.
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Wyjście"
+    register_type: holding
+    address: 41
+    bitmask: 1
+    icon: mdi:home-export-outline
+
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Wietrzenie"
+    register_type: holding
+    address: 43
+    bitmask: 1
+    icon: mdi:window-open-variant
+
 # ---------------- ODCZYTY ----------------
 sensor:
   - platform: dallas_temp
@@ -162,8 +182,8 @@ sensor:
 
   - platform: modbus_controller
     modbus_controller_id: onyx
-    name: "Obroty wentylatora"
-    address: 38             # ~580 przy 25 %, ~2400 przy 100 % (który wentylator – do ustalenia)
+    name: "Obroty wentylatora nawiewu"
+    address: 38             # ~580 przy 25 %, ~2400 przy 100 %; = 0 w Wietrzeniu (nawiew 0 %, wywiew 30 %)
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "obr/min"
