@@ -21,7 +21,7 @@ logger:
   level: INFO
 api:
   encryption:
-    key: !secret api_key   # ten sam klucz w obu plikach (to samo urządzenie)
+    key: !secret api_key_rekuperacja   # ten sam klucz w obu plikach (to samo urządzenie)
 ota:
   - platform: esphome
 wifi:
