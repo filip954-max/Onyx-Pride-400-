@@ -7,7 +7,8 @@
 #
 # Adresy rejestrów ustalone skanerem (esphome/skaner-rejestrow.yaml) i porównaniem z panelem.
 # Temperatury są w pełnych °C (bez mnożnika), 999 = brak czujnika.
-# Zapis tylko do rejestrów potwierdzonych zmianami na panelu (na razie: tryb pracy, party).
+# Zapis tylko do rejestrów potwierdzonych zmianami na panelu (tryb pracy, odzysk ciepła,
+# temperatura zadana, party, wyjście, wietrzenie).
 # Zapis pod zły adres zmieniłby inne nastawy – nowe sterowanie dodawaj po teście skanerem.
 
 esphome:
