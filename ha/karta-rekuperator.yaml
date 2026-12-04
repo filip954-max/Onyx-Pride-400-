@@ -4,6 +4,8 @@
 # 3) ESP musi mieć wgrany esphome/rekuperator.yaml (nie skaner) – inaczej encje są niedostępne
 # 4) ID encji mają prefiks urządzenia z HA (tu: garaz_dom_rekuperator_) – jeśli u Ciebie inny, zamień go
 type: picture-elements
+grid_options:
+  columns: full
 image: /local/rekuperator.svg?v=2
 elements:
   # bypass otwarty: nakładka z podświetlonym kanałem bypassu
@@ -94,10 +96,10 @@ elements:
     tap_action:
       action: more-info
     style:
-      left: 84.0%
+      left: 87.0%
       top: 7.5%
       color: "#111827"
-      font-size: "17px"
+      font-size: "15px"
       font-weight: "700"
   - type: state-label
     entity: number.garaz_dom_rekuperator_temperatura_zadana
@@ -116,8 +118,8 @@ elements:
       action: toggle
     style:
       left: 8.0%
-      top: 89.2%
-      --mdc-icon-size: "34px"
+      top: 87.0%
+      --mdc-icon-size: "28px"
   - type: state-icon
     entity: switch.garaz_dom_rekuperator_wyjscie
     icon: mdi:home-export-outline
@@ -125,8 +127,8 @@ elements:
       action: toggle
     style:
       left: 18.5%
-      top: 89.2%
-      --mdc-icon-size: "34px"
+      top: 87.0%
+      --mdc-icon-size: "28px"
   - type: state-icon
     entity: switch.garaz_dom_rekuperator_party
     icon: mdi:party-popper
@@ -134,77 +136,81 @@ elements:
       action: toggle
     style:
       left: 29.0%
-      top: 89.2%
-      --mdc-icon-size: "34px"
+      top: 87.0%
+      --mdc-icon-size: "28px"
   - type: state-label
     entity: select.garaz_dom_rekuperator_odzysk_ciepla
     tap_action:
       action: more-info
     style:
       left: 44.75%
-      top: 89.5%
+      top: 89.0%
       color: "#111827"
-      font-size: "15px"
+      font-size: "13px"
       font-weight: "700"
   - type: state-label
     entity: binary_sensor.garaz_dom_rekuperator_bypass_otwarty
     style:
       left: 54.5%
-      top: 29.5%
+      top: 30.5%
       color: "#1F2937"
-      font-size: "13px"
+      font-size: "12px"
       font-weight: "700"
+  # alarmy: czerwone ikony w górnym pasku (widoczne tylko gdy alarm aktywny)
   - type: conditional
     conditions:
       - entity: binary_sensor.garaz_dom_rekuperator_wymagany_przeglad_serwisowy
         state: "on"
     elements:
-      - type: state-label
+      - type: icon
+        icon: mdi:wrench-clock
+        title: "Wymagany przegląd serwisowy"
         entity: binary_sensor.garaz_dom_rekuperator_wymagany_przeglad_serwisowy
-        prefix: "⚠ "
-        attribute: friendly_name
+        tap_action:
+          action: more-info
         style:
-          left: 33.0%
-          top: 14.7%
+          left: 37.0%
+          top: 8.5%
           color: "#fff"
           background: "#DC2626"
-          padding: "4px 12px"
-          border-radius: "14px"
-          font-size: "13px"
-          font-weight: "700"
+          border-radius: "50%"
+          padding: "6px"
+          --mdc-icon-size: "22px"
   - type: conditional
     conditions:
       - entity: binary_sensor.garaz_dom_rekuperator_filtr_zabrudzony
         state: "on"
     elements:
-      - type: state-label
+      - type: icon
+        icon: mdi:air-filter
+        title: "Filtr zabrudzony"
         entity: binary_sensor.garaz_dom_rekuperator_filtr_zabrudzony
-        prefix: "⚠ "
-        attribute: friendly_name
+        tap_action:
+          action: more-info
         style:
-          left: 50.0%
-          top: 14.7%
+          left: 44.0%
+          top: 8.5%
           color: "#fff"
           background: "#DC2626"
-          padding: "4px 12px"
-          border-radius: "14px"
-          font-size: "13px"
-          font-weight: "700"
+          border-radius: "50%"
+          padding: "6px"
+          --mdc-icon-size: "22px"
   - type: conditional
     conditions:
       - entity: binary_sensor.garaz_dom_rekuperator_oszronienie_wymiennika
         state: "on"
     elements:
-      - type: state-label
+      - type: icon
+        icon: mdi:snowflake-alert
+        title: "Oszronienie wymiennika"
         entity: binary_sensor.garaz_dom_rekuperator_oszronienie_wymiennika
-        prefix: "⚠ "
-        attribute: friendly_name
+        tap_action:
+          action: more-info
         style:
-          left: 67.0%
-          top: 14.7%
+          left: 51.0%
+          top: 8.5%
           color: "#fff"
           background: "#DC2626"
-          padding: "4px 12px"
-          border-radius: "14px"
-          font-size: "13px"
-          font-weight: "700"
+          border-radius: "50%"
+          padding: "6px"
+          --mdc-icon-size: "22px"
