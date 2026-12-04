@@ -38,8 +38,8 @@ wifi:
 
 uart:
   id: uart_rs485
-  tx_pin: GPIO17
-  rx_pin: GPIO18
+  tx_pin: GPIO17      # -> RXD modułu TTL485 (zielony)
+  rx_pin: GPIO18      # <- TXD modułu TTL485 (żółty)
   baud_rate: 19200
   parity: NONE
   stop_bits: 2
