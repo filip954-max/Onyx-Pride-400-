@@ -190,5 +190,35 @@ sensor:
       if (isnan(sup) || isnan(exh) || isnan(ext) || fabs(exh - ext) < 3.0) return NAN;
       return (sup - ext) / (exh - ext) * 100.0;
 
-# DO USTALENIA skanerem: wietrzenie, wyjście, bypass, przepływy, dni do wymiany filtra,
-# alarmy oraz rejestry do sterowania.
+# Alarmy (rejestry 200–219 jak w dokumentacji ecoVENT; 1 = alarm aktywny).
+# 201 i 202 potwierdzone z panelem (04.12.2026: oba = 1, panel pokazuje oba alarmy).
+binary_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Wymagany przegląd serwisowy"
+    register_type: holding
+    address: 201
+    bitmask: 1
+    device_class: problem
+    icon: mdi:wrench-clock
+
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Filtr zabrudzony"
+    register_type: holding
+    address: 202
+    bitmask: 1
+    device_class: problem
+    icon: mdi:air-filter
+
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Oszronienie wymiennika"   # wg dokumentacji, jeszcze niepotwierdzone
+    register_type: holding
+    address: 214
+    bitmask: 1
+    device_class: problem
+    icon: mdi:snowflake-alert
+
+# DO USTALENIA skanerem: wietrzenie, wyjście, bypass, dni do wymiany filtra
+# oraz pozostałe rejestry do sterowania.
