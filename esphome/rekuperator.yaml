@@ -5,8 +5,10 @@
 #   Aktywowanie Modbus = Tak, Edycja parametrów = Tak, Sterowanie rekuperatorem = Tak
 #   Adres = 1, 19200 bps, 2 bity stopu, parzystość: brak (8N2 – musi się zgadzać z poniższym uart)
 #
-# UWAGA: adresy rejestrów pochodzą z tabeli Modbus Plum ecoVENT MIDI (S003.08+).
-# Firmware Frapola może się różnić – najpierw sprawdź odczyty z panelem, dopiero potem zapisuj.
+# Adresy rejestrów ustalone skanerem (esphome/skaner-rejestrow.yaml) i porównaniem z panelem.
+# Temperatury są w pełnych °C (bez mnożnika), 999 = brak czujnika.
+# Celowo TYLKO ODCZYT – sterowanie (tryb, biegi, wietrzenie, bypass) dodamy, gdy rejestry
+# zostaną potwierdzone zmianami na panelu. Zapis pod zły adres zmieniłby inne nastawy.
 
 esphome:
   name: rekuperator
@@ -53,54 +55,7 @@ modbus_controller:
   - id: onyx
     modbus_id: mb
     address: 1
-    update_interval: 15s
-
-# ---------------- STEROWANIE ----------------
-select:
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Tryb pracy"
-    address: 4            # WORK_MODE
-    value_type: U_WORD
-    optionsmap:
-      "Wyłączony": 0
-      "Postój": 1
-      "Tryb 1": 3
-      "Tryb 2": 4
-      "Tryb 3": 5
-      "Tryb 4": 6
-
-switch:
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Wietrzenie"
-    register_type: holding
-    address: 32           # Mode_WINDOW
-    bitmask: 1
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Nieobecność"
-    register_type: holding
-    address: 33           # Mode_OUT
-    bitmask: 1
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Party"
-    register_type: holding
-    address: 34           # Mode_PARTY
-    bitmask: 1
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Kominek (nadciśnienie)"
-    register_type: holding
-    address: 35           # Mode_OVERPRES
-    bitmask: 1
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Harmonogram"
-    register_type: holding
-    address: 37           # SCHEDULER
-    bitmask: 1
+    update_interval: 30s   # sterownik odpowiada wolno (~0,6 s na zapytanie)
 
 # ---------------- ODCZYTY ----------------
 sensor:
@@ -109,63 +64,63 @@ sensor:
     update_interval: 30s
     # address: 0x...   # wpisz po pierwszym uruchomieniu, gdy dodasz więcej czujników
 
-  # Temperatury – skalę (x0.1 lub x1) zweryfikuj z panelem; 999 = awaria czujnika
+  # Temperatury: rejestry 3–6, pełne °C; 999 = brak/awaria czujnika -> „nieznany”
   - platform: modbus_controller
     modbus_controller_id: onyx
     id: onyx_t_sup
     name: "Temperatura nawiewu"
-    address: 6
+    address: 3              # potwierdzone z panelem (14 °C)
     register_type: holding
     value_type: S_WORD
     unit_of_measurement: "°C"
     device_class: temperature
     state_class: measurement
-    accuracy_decimals: 1
+    accuracy_decimals: 0
     filters:
-      - multiply: 0.1
+      - lambda: "return x > 900 ? NAN : x;"
   - platform: modbus_controller
     modbus_controller_id: onyx
     id: onyx_t_exh
     name: "Temperatura wywiewu"
-    address: 7
+    address: 4              # potwierdzone z panelem (18 °C)
     register_type: holding
     value_type: S_WORD
     unit_of_measurement: "°C"
     device_class: temperature
     state_class: measurement
-    accuracy_decimals: 1
+    accuracy_decimals: 0
     filters:
-      - multiply: 0.1
+      - lambda: "return x > 900 ? NAN : x;"
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Temperatura wyrzutni"
+    address: 5              # do potwierdzenia
+    register_type: holding
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 0
+    filters:
+      - lambda: "return x > 900 ? NAN : x;"
   - platform: modbus_controller
     modbus_controller_id: onyx
     id: onyx_t_ext
     name: "Temperatura czerpni (zewn.)"
-    address: 8
+    address: 6              # do potwierdzenia
     register_type: holding
     value_type: S_WORD
     unit_of_measurement: "°C"
     device_class: temperature
     state_class: measurement
-    accuracy_decimals: 1
+    accuracy_decimals: 0
     filters:
-      - multiply: 0.1
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Temperatura wyrzutni"
-    address: 9
-    register_type: holding
-    value_type: S_WORD
-    unit_of_measurement: "°C"
-    device_class: temperature
-    state_class: measurement
-    accuracy_decimals: 1
-    filters:
-      - multiply: 0.1
+      - lambda: "return x > 900 ? NAN : x;"
 
   - platform: modbus_controller
     modbus_controller_id: onyx
     name: "Wentylator nawiewu"
-    address: 43
+    address: 32             # potwierdzone z panelem (25 %)
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "%"
@@ -173,7 +128,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: onyx
     name: "Wentylator wywiewu"
-    address: 44
+    address: 33             # potwierdzone z panelem (25 %)
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "%"
@@ -181,28 +136,13 @@ sensor:
 
   - platform: modbus_controller
     modbus_controller_id: onyx
-    name: "Przepływ nawiewu"
-    address: 92
+    name: "Temperatura zadana"
+    address: 58             # potwierdzone z panelem (21 °C)
     register_type: holding
     value_type: U_WORD
-    unit_of_measurement: "m³/h"
-    state_class: measurement
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Przepływ wywiewu"
-    address: 93
-    register_type: holding
-    value_type: U_WORD
-    unit_of_measurement: "m³/h"
-    state_class: measurement
-
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Dni do wymiany filtrów"
-    address: 67
-    register_type: holding
-    value_type: U_WORD
-    unit_of_measurement: "d"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    accuracy_decimals: 0
 
   # Sprawność odzysku: (nawiew - zewn.) / (wywiew - zewn.)
   - platform: template
@@ -215,30 +155,5 @@ sensor:
       if (isnan(sup) || isnan(exh) || isnan(ext) || fabs(exh - ext) < 3.0) return NAN;
       return (sup - ext) / (exh - ext) * 100.0;
 
-binary_sensor:
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Awaria"
-    register_type: holding
-    address: 3
-    device_class: problem
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Wymiana filtra"
-    register_type: holding
-    address: 202
-    device_class: problem
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Oszronienie wymiennika"
-    register_type: holding
-    address: 214
-    device_class: problem
-  - platform: modbus_controller
-    modbus_controller_id: onyx
-    name: "Bypass"        # on = otwarty (powietrze omija wymiennik)
-    device_class: opening # HA pokaże "Otwarte"/"Zamknięte"
-    register_type: holding
-    address: 17           # 0 = przepustnica ON -> sprawdź logikę na żywo
-    filters:
-      - invert:
+# DO USTALENIA skanerem: tryb pracy, bieg (U1), bypass, przepływy, dni do wymiany filtra,
+# alarmy oraz rejestry do sterowania.
