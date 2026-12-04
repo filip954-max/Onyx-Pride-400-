@@ -47,6 +47,40 @@ Sterowanie rekuperatorem = Tak, adres 1, 19200 bps, parzystość brak, 2 bity st
 Po starcie wypisuje w logu każdy rejestr (`REG  17 =     1 | s16      1 | 0x0001`), a potem tylko te, które się zmieniły.
 Zmień coś na panelu i sprawdź, który rejestr zareagował. Po zakończeniu wgraj z powrotem `rekuperator.yaml`.
 
+## Obudowa (druk 3D)
+![Układ elementów](docs/obudowa-uklad.png)
+![Obudowa złożona](docs/obudowa-zlozona.png)
+
+Model jest w pliku [`obudowa/obudowa.scad`](obudowa/obudowa.scad) (OpenSCAD, parametryczny). Gotowe pliki do druku to [`obudowa.stl`](obudowa/obudowa.stl) i [`pokrywa.stl`](obudowa/pokrywa.stl).
+Wymiary zewnętrzne to 135 × 90 × 45 mm. Obudowę montuje się na ścianie, z przepustami kablowymi na dole.
+
+**Układ elementów:**
+- Antena ESP jest w pustym górnym rogu, z dala od przetwornicy i przewodów.
+- Każdy moduł jest tuż nad swoim przepustem, więc przewody są krótkie i się nie krzyżują.
+- Wyjście przetwornicy jest pod pinami 5V/GND ESP (koniec z USB).
+- Złącze TTL modułu RS485 jest pod GPIO17/18.
+- Przepust 1-Wire jest pod GPIO4 i 3V3.
+- Gniazdo USB-C jest dostępne przez otwór w prawej ścianie.
+
+**Montaż:**
+- **LM2596S i TTL485:** przykręcane wkrętami M3 do dystansów.
+- **ESP32-S3:** leży na dwóch podpórkach z prowadnicami, a dwa kołki w pokrywie dociskają go od góry (na gniazdach USB i na puszce modułu). Pod płytką jest 22 mm miejsca na wtyki dupont.
+- **Zasilacz 230 V (HDR-30-24):** zostaje poza obudową, na szynie DIN. W środku jest tylko niskie napięcie.
+
+**Potrzebne elementy:**
+- 3 × dławik PG7 (kabel 3–6,5 mm),
+- 4 × wkręt M3×10 do pokrywy,
+- 6 × wkręt M3×6 do modułów,
+- 2 × wkręt do ściany Ø 3,5–4 mm z łbem stożkowym.
+
+**Druk:** PETG lub PLA, warstwa 0,2 mm, 3 obrysy, 20 % wypełnienia, bez podpór. Pokrywę drukuj napisem do stołu.
+
+Przed drukiem zmierz swoje płytki suwmiarką i popraw wymiary na początku pliku `.scad`. Dotyczy to długości ESP (`esp_L`: klon 69 mm, oryginał ok. 63 mm), wymiarów i otworów modułów (`tt_*`, `lm_*`) oraz `esp_z`. Potem wyeksportuj nowe STL:
+```
+openscad -D 'czesc="obudowa"' -o obudowa.stl obudowa.scad
+openscad -D 'czesc="pokrywa"' -o pokrywa.stl obudowa.scad
+```
+
 Konfiguracja: [`esphome/rekuperator.yaml`](esphome/rekuperator.yaml) · Schemat: [`docs/schemat.svg`](docs/schemat.svg)
 
 ## Karta w Home Assistant
