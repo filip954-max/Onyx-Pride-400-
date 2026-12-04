@@ -1,14 +1,15 @@
 # Karta Home Assistant: podgląd pracy rekuperatora
 # 1) Skopiuj ha/rekuperator.svg do /config/www/  (dostępny jako /local/rekuperator.svg)
 # 2) Dashboard -> Edytuj -> Dodaj kartę -> Ręcznie (YAML) -> wklej poniższe
-# 3) Sprawdź ID encji (Ustawienia -> Urządzenia -> Rekuperator) i popraw, jeśli się różnią
+# 3) ESP musi mieć wgrany esphome/rekuperator.yaml (nie skaner) – inaczej encje są niedostępne
+# 4) Sprawdź ID encji (Ustawienia -> Urządzenia -> Rekuperator) i popraw, jeśli się różnią
 type: picture-elements
 image: /local/rekuperator.svg
 elements:
   # bypass otwarty: nakładka z podświetlonym kanałem bypassu
   - type: conditional
     conditions:
-      - entity: binary_sensor.rekuperator_bypass
+      - entity: binary_sensor.rekuperator_bypass_otwarty
         state: "on"
     elements:
       - type: image
@@ -57,15 +58,7 @@ elements:
       font-weight: "700"
       text-shadow: "0 1px 2px rgba(0,0,0,.35)"
   - type: state-label
-    entity: sensor.rekuperator_przeplyw_wywiewu
-    style:
-      left: 85.4%
-      top: 35.3%
-      color: "#374151"
-      font-size: "13px"
-      font-weight: "600"
-  - type: state-label
-    entity: sensor.rekuperator_przeplyw_nawiewu
+    entity: sensor.rekuperator_obroty_wentylatora_nawiewu
     style:
       left: 85.4%
       top: 79.7%
@@ -107,7 +100,9 @@ elements:
       font-size: "17px"
       font-weight: "700"
   - type: state-label
-    entity: sensor.rekuperator_dni_do_wymiany_filtrow
+    entity: number.rekuperator_temperatura_zadana
+    tap_action:
+      action: more-info
     style:
       left: 78.0%
       top: 89.5%
@@ -124,7 +119,7 @@ elements:
       top: 89.2%
       --mdc-icon-size: "34px"
   - type: state-icon
-    entity: switch.rekuperator_nieobecnosc
+    entity: switch.rekuperator_wyjscie
     icon: mdi:home-export-outline
     tap_action:
       action: toggle
@@ -141,26 +136,18 @@ elements:
       left: 29.0%
       top: 89.2%
       --mdc-icon-size: "34px"
-  - type: state-icon
-    entity: switch.rekuperator_kominek_nadcisnienie
-    icon: mdi:fireplace
-    tap_action:
-      action: toggle
-    style:
-      left: 39.5%
-      top: 89.2%
-      --mdc-icon-size: "34px"
-  - type: state-icon
-    entity: switch.rekuperator_harmonogram
-    icon: mdi:calendar-clock
-    tap_action:
-      action: toggle
-    style:
-      left: 50.0%
-      top: 89.2%
-      --mdc-icon-size: "34px"
   - type: state-label
-    entity: binary_sensor.rekuperator_bypass
+    entity: select.rekuperator_odzysk_ciepla
+    tap_action:
+      action: more-info
+    style:
+      left: 44.75%
+      top: 89.5%
+      color: "#111827"
+      font-size: "15px"
+      font-weight: "700"
+  - type: state-label
+    entity: binary_sensor.rekuperator_bypass_otwarty
     style:
       left: 54.5%
       top: 29.5%
@@ -169,11 +156,11 @@ elements:
       font-weight: "700"
   - type: conditional
     conditions:
-      - entity: binary_sensor.rekuperator_awaria
+      - entity: binary_sensor.rekuperator_wymagany_przeglad_serwisowy
         state: "on"
     elements:
       - type: state-label
-        entity: binary_sensor.rekuperator_awaria
+        entity: binary_sensor.rekuperator_wymagany_przeglad_serwisowy
         prefix: "⚠ "
         attribute: friendly_name
         style:
@@ -187,11 +174,11 @@ elements:
           font-weight: "700"
   - type: conditional
     conditions:
-      - entity: binary_sensor.rekuperator_wymiana_filtra
+      - entity: binary_sensor.rekuperator_filtr_zabrudzony
         state: "on"
     elements:
       - type: state-label
-        entity: binary_sensor.rekuperator_wymiana_filtra
+        entity: binary_sensor.rekuperator_filtr_zabrudzony
         prefix: "⚠ "
         attribute: friendly_name
         style:
