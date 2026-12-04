@@ -1,0 +1,36 @@
+# Karta Home Assistant: szybkie otwieranie historii rekuperatora (do analizy i eksportu CSV)
+# Dashboard -> Edytuj -> Dodaj kartę -> Ręcznie (YAML) -> wklej poniższe.
+# Kliknięcie w link otwiera stronę Historia z wybranymi encjami i zakresem czasu.
+# Eksport: na stronie Historia menu ⋮ (prawy górny róg) -> „Pobierz dane” (plik CSV).
+# Uwaga: HA domyślnie trzyma historię 10 dni (recorder: purge_keep_days) – link „30 dni”
+# pokaże tylko tyle, ile jest w bazie.
+type: markdown
+title: Historia rekuperatora
+content: |
+  {%- set p = 'garaz_dom_rekuperator_' -%}
+  {%- set temp = ['sensor.' ~ p ~ 'temperatura_czerpni_zewn', 'sensor.' ~ p ~ 'temperatura_nawiewu',
+     'sensor.' ~ p ~ 'temperatura_wywiewu', 'sensor.' ~ p ~ 'temperatura_wyrzutni',
+     'sensor.' ~ p ~ 'sprawnosc_odzysku'] -%}
+  {%- set went = ['sensor.' ~ p ~ 'wentylator_nawiewu', 'sensor.' ~ p ~ 'wentylator_wywiewu',
+     'sensor.' ~ p ~ 'obroty_wentylatora_nawiewu'] -%}
+  {%- set ster = ['select.' ~ p ~ 'tryb_pracy', 'select.' ~ p ~ 'odzysk_ciepla',
+     'number.' ~ p ~ 'temperatura_zadana', 'sensor.' ~ p ~ 'bypass_otwarcie',
+     'binary_sensor.' ~ p ~ 'bypass_otwarty', 'switch.' ~ p ~ 'party',
+     'switch.' ~ p ~ 'wyjscie', 'switch.' ~ p ~ 'wietrzenie'] -%}
+  {%- set alarm = ['binary_sensor.' ~ p ~ 'wymagany_przeglad_serwisowy',
+     'binary_sensor.' ~ p ~ 'filtr_zabrudzony', 'binary_sensor.' ~ p ~ 'oszronienie_wymiennika'] -%}
+  {%- set grupy = [
+     ('🌡️ Temperatury i sprawność', temp),
+     ('🌀 Wentylatory', went),
+     ('🎛️ Tryby, odzysk, bypass', ster),
+     ('⚠️ Alarmy', alarm),
+     ('📊 **Wszystko razem**', temp + went + ster + alarm)] -%}
+  {%- set fmt = '%Y-%m-%dT%H:%M:%SZ' -%}
+  {%- set koniec = (utcnow() + timedelta(hours=1)).strftime(fmt) -%}
+  | | | | |
+  |:--|:--:|:--:|:--:|
+  {% for nazwa, lista in grupy -%}
+  | {{ nazwa }} {%- for d, opis in [(1, '24 h'), (7, '7 dni'), (30, '30 dni')] %} | [{{ opis }}](/history?entity_id={{ lista | join(',') }}&start_date={{ (utcnow() - timedelta(days=d)).strftime(fmt) }}&end_date={{ koniec }}) {%- endfor %} |
+  {% endfor %}
+
+  <small>Eksport do pliku: na stronie Historii menu ⋮ → **Pobierz dane** (CSV).</small>
