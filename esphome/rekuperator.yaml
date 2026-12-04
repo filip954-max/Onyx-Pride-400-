@@ -199,6 +199,25 @@ sensor:
     device_class: temperature
     accuracy_decimals: 0
 
+  # Bypass (test 04.12.2026: Pełen odzysk / Brak odzysku / Auto FC / Auto bez FC)
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Bypass – otwarcie"
+    address: 30             # 0 = zamknięty, 100 = otwarty (Brak odzysku)
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    icon: mdi:valve
+    state_class: measurement
+
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    id: onyx_odzysk_raw
+    internal: true
+    address: 68             # ustawienie „Sterowanie wymiennikiem”
+    register_type: holding
+    value_type: U_WORD
+
   # Sprawność odzysku: (nawiew - zewn.) / (wywiew - zewn.)
   - platform: template
     name: "Sprawność odzysku"
@@ -213,6 +232,14 @@ sensor:
 # Alarmy (rejestry 200–219 jak w dokumentacji ecoVENT; 1 = alarm aktywny).
 # 201 i 202 potwierdzone z panelem (04.12.2026: oba = 1, panel pokazuje oba alarmy).
 binary_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Bypass otwarty"
+    register_type: holding
+    address: 22             # 1 = przepustnica bypassu otwarta
+    bitmask: 1
+    icon: mdi:valve-open
+
   - platform: modbus_controller
     modbus_controller_id: onyx
     name: "Wymagany przegląd serwisowy"
@@ -240,5 +267,24 @@ binary_sensor:
     device_class: problem
     icon: mdi:snowflake-alert
 
-# DO USTALENIA skanerem: wietrzenie, wyjście, bypass, dni do wymiany filtra
+# Ustawienie „Odzysk ciepła → Sterowanie wymiennikiem” (rejestr 68), na razie tylko odczyt.
+# Wartości z testu: 0 = Pełen odzysk, 1 = Auto Free-Cooling, 2 = Brak odzysku,
+# 25 = Auto bez FreeCooling (jeden odczyt – do potwierdzenia przed włączeniem zapisu).
+text_sensor:
+  - platform: template
+    name: "Odzysk ciepła – ustawienie"
+    icon: mdi:heat-wave
+    update_interval: 30s
+    lambda: |-
+      float v = id(onyx_odzysk_raw).state;
+      if (isnan(v)) return {};
+      switch ((int) v) {
+        case 0:  return {"Pełen odzysk"};
+        case 1:  return {"Auto Free-Cooling"};
+        case 2:  return {"Brak odzysku"};
+        case 25: return {"Auto bez FreeCooling"};
+        default: return {"Nieznane (" + to_string((int) v) + ")"};
+      }
+
+# DO USTALENIA: dni do wymiany filtra, progi free-coolingu
 # oraz pozostałe rejestry do sterowania.
