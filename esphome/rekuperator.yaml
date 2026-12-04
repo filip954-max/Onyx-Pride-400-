@@ -221,6 +221,9 @@ sensor:
     value_type: U_WORD
     unit_of_measurement: "obr/min"
     state_class: measurement
+    accuracy_decimals: 0
+    filters:
+      - lambda: "return roundf(x / 10.0f) * 10.0f;"   # zaokrąglenie do pełnych 10 obr/min
 
   # Bypass (test 04.12.2026: Pełen odzysk / Brak odzysku / Auto FC / Auto bez FC)
   - platform: modbus_controller
