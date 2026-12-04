@@ -7,7 +7,7 @@
 #
 # Adresy rejestrów ustalone skanerem (esphome/skaner-rejestrow.yaml) i porównaniem z panelem.
 # Temperatury są w pełnych °C (bez mnożnika), 999 = brak czujnika.
-# Zapis tylko do rejestrów potwierdzonych zmianami na panelu (na razie: tryb pracy).
+# Zapis tylko do rejestrów potwierdzonych zmianami na panelu (na razie: tryb pracy, party).
 # Zapis pod zły adres zmieniłby inne nastawy – nowe sterowanie dodawaj po teście skanerem.
 
 esphome:
@@ -71,6 +71,17 @@ select:
       "Tryb 2 (50%)": 4
       "Tryb 3 (75%)": 5
       "Tryb 4 (100%)": 6
+
+# Rejestr 47 = tryb czasowy PARTY (0/1) – potwierdzone odczytem (party: wentylatory 90 %).
+# Zapis do testu: jeśli przełącznik nie włącza party na panelu, daj znać.
+switch:
+  - platform: modbus_controller
+    modbus_controller_id: onyx
+    name: "Party"
+    register_type: holding
+    address: 47
+    bitmask: 1
+    icon: mdi:party-popper
 
 # ---------------- ODCZYTY ----------------
 sensor:
@@ -179,5 +190,5 @@ sensor:
       if (isnan(sup) || isnan(exh) || isnan(ext) || fabs(exh - ext) < 3.0) return NAN;
       return (sup - ext) / (exh - ext) * 100.0;
 
-# DO USTALENIA skanerem: bypass, przepływy, dni do wymiany filtra,
+# DO USTALENIA skanerem: wietrzenie, wyjście, bypass, przepływy, dni do wymiany filtra,
 # alarmy oraz rejestry do sterowania.
