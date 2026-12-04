@@ -86,8 +86,11 @@ Konfiguracja: [`esphome/rekuperator.yaml`](esphome/rekuperator.yaml) · Schemat:
 ## Karta w Home Assistant
 ![Podgląd karty](docs/podglad-karty.png)
 
-1. Skopiuj [`ha/rekuperator.svg`](ha/rekuperator.svg) i [`ha/rekuperator-bypass.svg`](ha/rekuperator-bypass.svg) (nakładka pokazywana przy otwartym bypassie) do `/config/www/` w Home Assistant.
+1. Skopiuj [`ha/rekuperator.svg`](ha/rekuperator.svg) i [`ha/rekuperator-bypass.svg`](ha/rekuperator-bypass.svg) (nakładka pokazywana przy otwartym bypassie) do `/config/www/` w Home Assistant. Jeśli folderu `www` wcześniej nie było, zrestartuj HA.
 2. Na dashboardzie wybierz Dodaj kartę → Ręcznie i wklej [`ha/karta-rekuperator.yaml`](ha/karta-rekuperator.yaml).
-3. Porównaj ID encji z listą w Ustawienia → Urządzenia → Rekuperator.
+3. Porównaj ID encji z listą w Ustawienia → Urządzenia → Rekuperator (w karcie jest prefiks `garaz_dom_rekuperator_`).
 
-Kliknięcie trybu otwiera okno zmiany. Kliknięcie ikony w dolnym pasku przełącza tryb specjalny. Otwarty bypass jest podświetlony na niebiesko, zamknięty jest szary, a przepustnica jest ustawiona w poprzek kanału ([podgląd](docs/podglad-karty-bypass-zamkniety.png)). Czerwone komunikaty (awaria, filtry, oszronienie) pojawiają się tylko wtedy, gdy alarm jest aktywny.
+Kliknięcie trybu pracy, odzysku ciepła albo temperatury zadanej otwiera okno zmiany. Ikony w dolnym pasku włączają i wyłączają tryby czasowe Wietrzenie, Wyjście i Party (aktywny ma żółtą ikonę). Otwarty bypass jest podświetlony na niebiesko ([podgląd](docs/podglad-karty-bypass-otwarty.png)), zamknięty jest szary, a przepustnica stoi wtedy w poprzek kanału. Czerwone etykiety alarmów (przegląd serwisowy, filtr zabrudzony, oszronienie) pojawiają się tylko wtedy, gdy alarm jest aktywny. Napisy skalują się z szerokością ekranu, więc karta jest czytelna także na telefonie.
+
+### Historia i eksport danych
+[`ha/karta-historia.yaml`](ha/karta-historia.yaml) to karta z linkami 24 h / 7 dni / 30 dni dla grup encji (temperatury i sprawność, wentylatory, tryby i bypass, alarmy, wszystko razem). Link otwiera stronę Historia z wybranymi encjami. Plik CSV pobierzesz z menu ⋮ → „Pobierz dane”. HA domyślnie przechowuje historię 10 dni (`recorder: purge_keep_days`).
