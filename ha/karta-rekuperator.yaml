@@ -4,7 +4,7 @@
 # 3) ESP musi mieć wgrany esphome/rekuperator.yaml (nie skaner) – inaczej encje są niedostępne
 # 4) Sprawdź ID encji (Ustawienia -> Urządzenia -> Rekuperator) i popraw, jeśli się różnią
 type: picture-elements
-image: /local/rekuperator.svg
+image: /local/rekuperator.svg?v=2
 elements:
   # bypass otwarty: nakładka z podświetlonym kanałem bypassu
   - type: conditional
@@ -13,7 +13,7 @@ elements:
         state: "on"
     elements:
       - type: image
-        image: /local/rekuperator-bypass.svg
+        image: /local/rekuperator-bypass.svg?v=2
         tap_action:
           action: none
         style:
