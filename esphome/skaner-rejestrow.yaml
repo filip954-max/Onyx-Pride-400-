@@ -14,7 +14,7 @@
 #   5. Przycisk „Skaner – restart” w HA wypisuje ponownie wszystkie rejestry.
 #   6. Na koniec wgraj z powrotem esphome/rekuperator.yaml.
 #
-# Pełny przebieg trwa ~1 min: 3 grupy po 100 rejestrów co 20 s (każdy rejestr czytany osobno,
+# Pełny przebieg trwa ~4 min: 3 grupy po 100 rejestrów co 75 s (każdy rejestr czytany osobno,
 # żeby brakujące adresy nie blokowały odczytu sąsiednich).
 
 esphome:
@@ -53,20 +53,21 @@ modbus:
   id: mb
   uart_id: uart_rs485
 
-# Kolejka modbus mieści ok. 128 zapytań, więc 300 rejestrów jest podzielone na 3 grupy
-# po 100, odpytywane po kolei co 20 s (inaczej: „Write buffer full, refused”).
+# Kolejka modbus mieści ok. 128 zapytań, a sterownik Plum odpowiada wolno (~0,6 s na rejestr),
+# więc 300 rejestrów jest podzielone na 3 grupy po 100, odpytywane po kolei co 75 s
+# (grupa trwa ~62 s; inaczej grupy nakładają się: „Write buffer full, refused”).
 modbus_controller:
   - {id: onyx_a, modbus_id: mb, address: 1, update_interval: never}   # rejestry 0–99
   - {id: onyx_b, modbus_id: mb, address: 1, update_interval: never}   # rejestry 100–199
   - {id: onyx_c, modbus_id: mb, address: 1, update_interval: never}   # rejestry 200–299
 
 interval:
-  - interval: 60s
+  - interval: 225s     # pełny cykl 3 × 75 s
     then:
       - component.update: onyx_a
-      - delay: 20s
+      - delay: 75s
       - component.update: onyx_b
-      - delay: 20s
+      - delay: 75s
       - component.update: onyx_c
 
 button:
