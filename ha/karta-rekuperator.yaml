@@ -147,7 +147,7 @@ elements:
       left: 44.75%
       top: 89.0%
       color: "#111827"
-      font-size: "clamp(7px, 2.0vw, 11px)"
+      font-size: "clamp(7px, 2.2vw, 15px)"
       font-weight: "700"
   - type: state-label
     entity: binary_sensor.garaz_dom_rekuperator_bypass_otwarty
