@@ -157,61 +157,47 @@ elements:
       color: "#1F2937"
       font-size: "clamp(7px, 2.33vw, 12px)"
       font-weight: "700"
-  # alarmy: czerwone ikony w górnym pasku (widoczne tylko gdy alarm aktywny)
+  # alarmy: czerwone etykiety tekstowe w górnym pasku (widoczne tylko gdy alarm aktywny).
+  # Obrazek SVG wbudowany w kartę – skaluje się razem ze schematem (telefon/PC).
   - type: conditional
     conditions:
       - entity: binary_sensor.garaz_dom_rekuperator_wymagany_przeglad_serwisowy
         state: "on"
     elements:
-      - type: icon
-        icon: mdi:wrench-clock
-        title: "Wymagany przegląd serwisowy"
+      - type: image
         entity: binary_sensor.garaz_dom_rekuperator_wymagany_przeglad_serwisowy
+        image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169 26"><rect width="169" height="26" rx="13.0" fill="%23DC2626"/><text x="84.5" y="17.5" text-anchor="middle" textLength="145" lengthAdjust="spacingAndGlyphs" font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="%23fff">%E2%9A%A0 Przegl%C4%85d serwisowy</text></svg>'
         tap_action:
           action: more-info
         style:
-          left: 35.0%
+          left: 30.4%
           top: 8.5%
-          color: "#fff"
-          background: "#DC2626"
-          border-radius: "50%"
-          padding: "clamp(3px, 1.2vw, 6px)"
-          --mdc-icon-size: "clamp(11px, 4.27vw, 22px)"
+          width: 16.9%
   - type: conditional
     conditions:
       - entity: binary_sensor.garaz_dom_rekuperator_filtr_zabrudzony
         state: "on"
     elements:
-      - type: icon
-        icon: mdi:air-filter
-        title: "Filtr zabrudzony"
+      - type: image
         entity: binary_sensor.garaz_dom_rekuperator_filtr_zabrudzony
+        image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 26"><rect width="144" height="26" rx="13.0" fill="%23DC2626"/><text x="72.0" y="17.5" text-anchor="middle" textLength="120" lengthAdjust="spacingAndGlyphs" font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="%23fff">%E2%9A%A0 Filtr zabrudzony</text></svg>'
         tap_action:
           action: more-info
         style:
-          left: 44.0%
+          left: 47.1%
           top: 8.5%
-          color: "#fff"
-          background: "#DC2626"
-          border-radius: "50%"
-          padding: "clamp(3px, 1.2vw, 6px)"
-          --mdc-icon-size: "clamp(11px, 4.27vw, 22px)"
+          width: 14.4%
   - type: conditional
     conditions:
       - entity: binary_sensor.garaz_dom_rekuperator_oszronienie_wymiennika
         state: "on"
     elements:
-      - type: icon
-        icon: mdi:snowflake-alert
-        title: "Oszronienie wymiennika"
+      - type: image
         entity: binary_sensor.garaz_dom_rekuperator_oszronienie_wymiennika
+        image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117 26"><rect width="117" height="26" rx="13.0" fill="%23DC2626"/><text x="58.5" y="17.5" text-anchor="middle" textLength="93" lengthAdjust="spacingAndGlyphs" font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="%23fff">%E2%9A%A0 Oszronienie</text></svg>'
         tap_action:
           action: more-info
         style:
-          left: 53.0%
+          left: 61.1%
           top: 8.5%
-          color: "#fff"
-          background: "#DC2626"
-          border-radius: "50%"
-          padding: "clamp(3px, 1.2vw, 6px)"
-          --mdc-icon-size: "clamp(11px, 4.27vw, 22px)"
+          width: 11.7%
