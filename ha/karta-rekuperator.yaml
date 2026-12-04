@@ -2,14 +2,14 @@
 # 1) Skopiuj ha/rekuperator.svg do /config/www/  (dostępny jako /local/rekuperator.svg)
 # 2) Dashboard -> Edytuj -> Dodaj kartę -> Ręcznie (YAML) -> wklej poniższe
 # 3) ESP musi mieć wgrany esphome/rekuperator.yaml (nie skaner) – inaczej encje są niedostępne
-# 4) Sprawdź ID encji (Ustawienia -> Urządzenia -> Rekuperator) i popraw, jeśli się różnią
+# 4) ID encji mają prefiks urządzenia z HA (tu: garaz_dom_rekuperator_) – jeśli u Ciebie inny, zamień go
 type: picture-elements
 image: /local/rekuperator.svg?v=2
 elements:
   # bypass otwarty: nakładka z podświetlonym kanałem bypassu
   - type: conditional
     conditions:
-      - entity: binary_sensor.rekuperator_bypass_otwarty
+      - entity: binary_sensor.garaz_dom_rekuperator_bypass_otwarty
         state: "on"
     elements:
       - type: image
@@ -22,7 +22,7 @@ elements:
           width: 100%
           pointer-events: none
   - type: state-label
-    entity: sensor.rekuperator_temperatura_czerpni_zewn
+    entity: sensor.garaz_dom_rekuperator_temperatura_czerpni_zewn
     style:
       left: 19.1%
       top: 28.3%
@@ -31,7 +31,7 @@ elements:
       font-weight: "700"
       text-shadow: "0 1px 2px rgba(0,0,0,.35)"
   - type: state-label
-    entity: sensor.rekuperator_temperatura_wyrzutni
+    entity: sensor.garaz_dom_rekuperator_temperatura_wyrzutni
     style:
       left: 19.1%
       top: 68.3%
@@ -40,7 +40,7 @@ elements:
       font-weight: "700"
       text-shadow: "0 1px 2px rgba(0,0,0,.35)"
   - type: state-label
-    entity: sensor.rekuperator_temperatura_wywiewu
+    entity: sensor.garaz_dom_rekuperator_temperatura_wywiewu
     style:
       left: 85.4%
       top: 28.3%
@@ -49,7 +49,7 @@ elements:
       font-weight: "700"
       text-shadow: "0 1px 2px rgba(0,0,0,.35)"
   - type: state-label
-    entity: sensor.rekuperator_temperatura_nawiewu
+    entity: sensor.garaz_dom_rekuperator_temperatura_nawiewu
     style:
       left: 85.4%
       top: 68.3%
@@ -58,7 +58,7 @@ elements:
       font-weight: "700"
       text-shadow: "0 1px 2px rgba(0,0,0,.35)"
   - type: state-label
-    entity: sensor.rekuperator_obroty_wentylatora_nawiewu
+    entity: sensor.garaz_dom_rekuperator_obroty_wentylatora_nawiewu
     style:
       left: 85.4%
       top: 79.7%
@@ -66,7 +66,7 @@ elements:
       font-size: "13px"
       font-weight: "600"
   - type: state-label
-    entity: sensor.rekuperator_wentylator_wywiewu
+    entity: sensor.garaz_dom_rekuperator_wentylator_wywiewu
     style:
       left: 32.0%
       top: 75.3%
@@ -74,7 +74,7 @@ elements:
       font-size: "13px"
       font-weight: "600"
   - type: state-label
-    entity: sensor.rekuperator_wentylator_nawiewu
+    entity: sensor.garaz_dom_rekuperator_wentylator_nawiewu
     style:
       left: 68.0%
       top: 75.3%
@@ -82,7 +82,7 @@ elements:
       font-size: "13px"
       font-weight: "600"
   - type: state-label
-    entity: sensor.rekuperator_sprawnosc_odzysku
+    entity: sensor.garaz_dom_rekuperator_sprawnosc_odzysku
     style:
       left: 50.0%
       top: 48.3%
@@ -90,7 +90,7 @@ elements:
       font-size: "20px"
       font-weight: "800"
   - type: state-label
-    entity: select.rekuperator_tryb_pracy
+    entity: select.garaz_dom_rekuperator_tryb_pracy
     tap_action:
       action: more-info
     style:
@@ -100,7 +100,7 @@ elements:
       font-size: "17px"
       font-weight: "700"
   - type: state-label
-    entity: number.rekuperator_temperatura_zadana
+    entity: number.garaz_dom_rekuperator_temperatura_zadana
     tap_action:
       action: more-info
     style:
@@ -110,7 +110,7 @@ elements:
       font-size: "22px"
       font-weight: "700"
   - type: state-icon
-    entity: switch.rekuperator_wietrzenie
+    entity: switch.garaz_dom_rekuperator_wietrzenie
     icon: mdi:window-open-variant
     tap_action:
       action: toggle
@@ -119,7 +119,7 @@ elements:
       top: 89.2%
       --mdc-icon-size: "34px"
   - type: state-icon
-    entity: switch.rekuperator_wyjscie
+    entity: switch.garaz_dom_rekuperator_wyjscie
     icon: mdi:home-export-outline
     tap_action:
       action: toggle
@@ -128,7 +128,7 @@ elements:
       top: 89.2%
       --mdc-icon-size: "34px"
   - type: state-icon
-    entity: switch.rekuperator_party
+    entity: switch.garaz_dom_rekuperator_party
     icon: mdi:party-popper
     tap_action:
       action: toggle
@@ -137,7 +137,7 @@ elements:
       top: 89.2%
       --mdc-icon-size: "34px"
   - type: state-label
-    entity: select.rekuperator_odzysk_ciepla
+    entity: select.garaz_dom_rekuperator_odzysk_ciepla
     tap_action:
       action: more-info
     style:
@@ -147,7 +147,7 @@ elements:
       font-size: "15px"
       font-weight: "700"
   - type: state-label
-    entity: binary_sensor.rekuperator_bypass_otwarty
+    entity: binary_sensor.garaz_dom_rekuperator_bypass_otwarty
     style:
       left: 54.5%
       top: 29.5%
@@ -156,11 +156,11 @@ elements:
       font-weight: "700"
   - type: conditional
     conditions:
-      - entity: binary_sensor.rekuperator_wymagany_przeglad_serwisowy
+      - entity: binary_sensor.garaz_dom_rekuperator_wymagany_przeglad_serwisowy
         state: "on"
     elements:
       - type: state-label
-        entity: binary_sensor.rekuperator_wymagany_przeglad_serwisowy
+        entity: binary_sensor.garaz_dom_rekuperator_wymagany_przeglad_serwisowy
         prefix: "⚠ "
         attribute: friendly_name
         style:
@@ -174,11 +174,11 @@ elements:
           font-weight: "700"
   - type: conditional
     conditions:
-      - entity: binary_sensor.rekuperator_filtr_zabrudzony
+      - entity: binary_sensor.garaz_dom_rekuperator_filtr_zabrudzony
         state: "on"
     elements:
       - type: state-label
-        entity: binary_sensor.rekuperator_filtr_zabrudzony
+        entity: binary_sensor.garaz_dom_rekuperator_filtr_zabrudzony
         prefix: "⚠ "
         attribute: friendly_name
         style:
@@ -192,11 +192,11 @@ elements:
           font-weight: "700"
   - type: conditional
     conditions:
-      - entity: binary_sensor.rekuperator_oszronienie_wymiennika
+      - entity: binary_sensor.garaz_dom_rekuperator_oszronienie_wymiennika
         state: "on"
     elements:
       - type: state-label
-        entity: binary_sensor.rekuperator_oszronienie_wymiennika
+        entity: binary_sensor.garaz_dom_rekuperator_oszronienie_wymiennika
         prefix: "⚠ "
         attribute: friendly_name
         style:
